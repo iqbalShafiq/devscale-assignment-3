@@ -1,0 +1,24 @@
+services:
+  redis:
+    image: redis:latest
+    container_name: assignment3-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - assignment3-redis:/data
+
+  postgres:
+    image: postgres:16
+    container_name: assignment3-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: assignment3
+    ports:
+      - "5432:5432"
+    volumes:
+      - assignment3-postgres:/var/lib/postgresql/data
+
+volumes:
+  assignment3-redis:
+  assignment3-postgres:
