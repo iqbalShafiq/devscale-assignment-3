@@ -1,8 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -10,4 +5,30 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+enum TripPlanStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model TripPlans {
+  id                         Int            @id @default(autoincrement())
+  userInput                  String
+  status                     TripPlanStatus @default(PENDING)
+  totalTravelers             Int            @default(1)
+  destinations               String[]       @default([])
+  budget                     Int            @default(0)
+  estimatedBudgetMin         Int            @default(0)
+  estimatedBudgetMax         Int            @default(0)
+  recommendedDurationDays    Int            @default(0)
+  preferences                String[]       @default([])
+  tripEvaluatorScore         Int            @default(0)
+  tripEvaluatorFeedback      String         @default("")
+  tripEvaluatorFinalResponse String         @default("")
+  tripFinalAnswer            String         @default("")
+  createdAt                  DateTime       @default(now())
+  updatedAt                  DateTime       @updatedAt
 }
